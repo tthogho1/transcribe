@@ -218,6 +218,11 @@ body {
   font-size: 14px;
   font-weight: bold;
   color: #333;
+  list-style: none; /* <summary>: hide the default triangle */
+}
+
+.sources-header::-webkit-details-marker {
+  display: none;
 }
 
 .sources-content {
@@ -294,6 +299,30 @@ body {
   font-weight: bold;
 }
 
+/* Related YouTube videos under an answer (<details>, chat.js addMessage) */
+.related-videos {
+  margin-top: 8px;
+}
+
+.related-videos summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #555;
+  list-style: none;
+}
+
+.related-videos summary::-webkit-details-marker {
+  display: none;
+}
+
+.related-videos summary::before {
+  content: '▸ ';
+}
+
+.related-videos[open] summary::before {
+  content: '▾ ';
+}
+
 /* Responsive design */
 @media (max-width: 768px) {
   body {
@@ -331,6 +360,30 @@ body {
     order: 2;
     border-left: none;
     border-top: 1px solid #eee;
+  }
+
+  /* Tap the header to open/close the sources (closed by default, chat.js) */
+  .sources-header {
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .sources-header::after {
+    content: '▸';
+  }
+
+  .sources-area[open] .sources-header::after {
+    content: '▾';
+  }
+
+  .sources-area:not([open]) .sources-header {
+    border-bottom: none;
+  }
+
+  .sources-content {
+    height: auto;
     max-height: 300px;
   }
 

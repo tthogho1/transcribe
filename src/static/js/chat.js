@@ -12,9 +12,27 @@ class ChatInterface {
     this.initializeEventListeners();
     this.initializeSocketHandlers();
     this.loadPrompts();
+    this.initializeSourcesPanel();
 
     // Focus input on load
     this.messageInput.focus();
+  }
+
+  // Search Sources panel: closed by default on phones (tap header to open),
+  // always open on desktop
+  initializeSourcesPanel() {
+    const panel = document.getElementById('sourcesPanel');
+    if (!panel) return;
+    const mobile = window.matchMedia('(max-width: 768px)');
+    panel.open = !mobile.matches;
+    // On desktop the header is not a toggle
+    panel.querySelector('summary').addEventListener('click', e => {
+      if (!mobile.matches) e.preventDefault();
+    });
+    // Crossing the breakpoint (rotate / resize) resets to that size's default
+    mobile.addEventListener('change', e => {
+      panel.open = !e.matches;
+    });
   }
 
   initializeEventListeners() {
@@ -145,8 +163,10 @@ class ChatInterface {
     }
 
     if (related && related.length > 0) {
-      console.log('Related videos:', related);
-      html += `<br><span class="related">Related:</span><br>`;
+      // Collapsible list: closed by default on phones, open on desktop
+      const isMobile = window.matchMedia('(max-width: 768px)').matches;
+      html += `<details class="related-videos"${isMobile ? '' : ' open'}>`;
+      html += `<summary>Related videos (${related.length})</summary>`;
       related.forEach(item => {
         // Server sends {video_id, title, url}; fall back to a raw file_name
         // string for backward compatibility with older server responses.
@@ -157,6 +177,7 @@ class ChatInterface {
           label
         )}</a><br>`;
       });
+      html += `</details>`;
     }
 
     messageDiv.innerHTML = html;
