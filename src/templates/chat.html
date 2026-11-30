@@ -53,14 +53,15 @@
           </div>
         </div>
 
-        <div class="sources-area">
-          <div class="sources-header">📚 Search Sources</div>
+        <!-- Collapsible on phones, closed by default (chat.js initializeSourcesPanel) -->
+        <details class="sources-area" id="sourcesPanel" open>
+          <summary class="sources-header">📚 Search Sources</summary>
           <div class="sources-content" id="sourcesContent">
             <p style="color: #888; font-style: italic">
               質問すると、関連する会話の検索結果がここに表示されます。
             </p>
           </div>
-        </div>
+        </details>
       </div>
     </div>
 
